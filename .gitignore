@@ -1,0 +1,35 @@
+# Node modules
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+client/dist/
+client/.vite/
+server/dist/
+
+# dotenv environment files
+.env
+.env.*.local
+
+# Vercel and system files
+.vercel/
+.DS_Store
+
+# IDE files
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Ignore files or folders starting with _
+_*
+
+# Ignore macOS resource fork files (._*)
+._*
