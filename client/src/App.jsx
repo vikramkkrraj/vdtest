@@ -1,21 +1,19 @@
-import { useEffect, useState } from "react";
+import React from 'react'
+import { useEffect } from 'react';
+import { useState } from 'react';
 
-function App() {
-  const [msg, setMsg] = useState("");
-
+const App = () => {
+  const [msg , setMsg] = useState('');
   useEffect(() => {
-    fetch("/api/hello")
-      .then((res) => res.json())
-      .then((data) => setMsg(data.message))
-      .catch(() => setMsg("Error calling API"));
-  }, []);
-
+    fetch("http://localhost:3000/")
+    .then((res) => res.json())
+    .then((data) => setMsg(data.message));
+  })
   return (
     <div>
-      <h1>Hello Vercel + React + Express</h1>
-      <p>{msg}</p>
+      {msg}
     </div>
-  );
+  )
 }
 
 export default App;

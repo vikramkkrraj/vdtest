@@ -1,17 +1,16 @@
-import express from "express";
-import serverless from "serverless-http";
-import cors from "cors";
+import express from 'express';
+import cors from 'cors';
 
 const app = express();
+const port = 3000;
 
-app.use(cors());
 app.use(express.json());
+app.use(cors())
 
-app.get("/api/hello", (req, res) => {
-  res.json({ message: "Hello from Express API!" });
-});
+app.get("/", (req,res) => {
+  res.status(200).send({ message : "Hello There"});
+})
 
-// app.listen(3000, ()=> {
-//   console.log("server is running at port 3000")
-// })
-export const handler = serverless(app);
+app.listen(3000, () => {
+  console.log(`Server in listening at ${port}`);
+})
